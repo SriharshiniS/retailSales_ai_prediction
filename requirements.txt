@@ -1,0 +1,6 @@
+xgboost
+scikit-learn
+flask
+joblib
+numpy
+pandas

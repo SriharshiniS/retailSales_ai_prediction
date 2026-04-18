@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Retail AI Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛒 Retail AI Insights Dashboard</h1>
+
+    <div class="form-card">
+        <form action="/predict" method="post">
+
+            <label>Quantity</label>
+            <input type="number" name="quantity" required>
+
+            <label>Month</label>
+            <select name="month" required>
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+            </select>
+
+            <label>Year</label>
+            <input type="number" name="year" value="2024" required>
+
+            <label>Customer Review</label>
+            <textarea name="review" required></textarea>
+
+            <button type="submit">🔍 Analyze</button>
+        </form>
+    </div>
+
+    {% if sales %}
+    <div class="result-card">
+        <h2>📊 Prediction Results</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>💰 Revenue</h3>
+                <p>{{sales}}</p>
+            </div>
+
+            <div class="card">
+                <h3>🧠 Sentiment</h3>
+                <p>{{sentiment}}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
